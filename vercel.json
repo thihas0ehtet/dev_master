@@ -1,5 +1,5 @@
 {
-    "buildCommand": "flutter build web",
+    "buildCommand": "bash ./vercel_build.sh",
     "outputDirectory": "build/web",
     "framework": null
 }
