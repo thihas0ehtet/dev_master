@@ -1,5 +1,12 @@
 {
     "buildCommand": "bash ./vercel_build.sh",
     "outputDirectory": "build/web",
+    "git": {
+        "deploymentEnabled": {
+            "main": true,
+            "dev": false,
+            "feature/*": false
+        }
+    },
     "framework": null
 }

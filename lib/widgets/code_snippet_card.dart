@@ -1,16 +1,17 @@
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import '../models/concept_item.dart';
 import '../viewmodels/settings_viewmodel.dart';
 import 'section_card.dart';
 
 class CodeSnippetCard extends ConsumerWidget {
-  final Map<ProgrammingLanguage, String> codeByLanguage;
+  final List<CodeSample> codeSamples;
   final String? helper;
 
   const CodeSnippetCard({
     super.key,
-    required this.codeByLanguage,
+    required this.codeSamples,
     this.helper,
   });
 
@@ -18,8 +19,9 @@ class CodeSnippetCard extends ConsumerWidget {
   Widget build(BuildContext context, WidgetRef ref) {
     final settings = ref.watch(settingsProvider);
     final language = settings.codeLanguage;
-    final code = codeByLanguage[language] ?? codeByLanguage.values.first;
-    final languageLabel = _labelFor(language);
+    final selected = _pickSample(language);
+    final code = selected?.code ?? codeSamples.first.code;
+    final languageLabel = _labelFor(selected?.language ?? language);
 
     return SectionCard(
       title: 'Code ($languageLabel)',
@@ -68,6 +70,15 @@ class CodeSnippetCard extends ConsumerWidget {
         ),
       ),
     );
+  }
+
+  CodeSample? _pickSample(ProgrammingLanguage language) {
+    for (final sample in codeSamples) {
+      if (sample.language == language) {
+        return sample;
+      }
+    }
+    return null;
   }
 
   String _labelFor(ProgrammingLanguage language) {

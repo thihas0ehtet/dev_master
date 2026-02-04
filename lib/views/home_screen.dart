@@ -247,7 +247,7 @@ class HomeScreen extends ConsumerWidget {
                               children: [
                                 for (final concept in entry.value)
                                   InkWell(
-                                    onTap: () => context.go(concept.route),
+                                    onTap: () => context.push(concept.route),
                                     borderRadius: BorderRadius.circular(16),
                                     child: Ink(
                                       decoration: BoxDecoration(
