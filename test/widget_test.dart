@@ -13,7 +13,7 @@ import 'package:flutter_level_up/main.dart';
 void main() {
   testWidgets('Home screen renders', (WidgetTester tester) async {
     await tester.pumpWidget(
-      const ProviderScope(child: FlutterLevelUpApp()),
+      const ProviderScope(child: DevMasterApp()),
     );
 
     await tester.pumpAndSettle();

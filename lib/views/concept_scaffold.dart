@@ -32,7 +32,7 @@ class ConceptScaffold extends StatelessWidget {
         leading: IconButton(
           icon: const Icon(Icons.arrow_back_rounded),
           tooltip: 'Back to home',
-          onPressed: () => context.go('/'),
+          onPressed: () => context.pop(),
         ),
       ),
       body: LayoutBuilder(
@@ -74,8 +74,8 @@ class ConceptScaffold extends StatelessWidget {
           ];
 
           return SingleChildScrollView(
-            padding: EdgeInsets.fromLTRB(
-                16 + sidePadding, 16, 16 + sidePadding, 16),
+            padding:
+                EdgeInsets.fromLTRB(16 + sidePadding, 16, 16 + sidePadding, 16),
             child: isWide
                 ? Row(
                     crossAxisAlignment: CrossAxisAlignment.start,
