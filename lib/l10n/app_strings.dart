@@ -7,7 +7,8 @@ class AppStrings {
 
   bool get _isMyanmar => language == AppLanguage.myanmar;
 
-  String get appTitle => _isMyanmar ? 'DevMaster' : 'DevMaster';
+  String get appTitle =>
+      _isMyanmar ? 'DevMaster (Level Up)' : 'DevMaster (Level Up)';
   String get headerTitle => _isMyanmar
       ? 'DevMaster နှင့် Software Concepts (အဆင့်မြင့်)'
       : 'Advanced DevMaster & Software Concepts';
